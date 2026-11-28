@@ -5,6 +5,7 @@ import '../../styles/editorial.scss';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ThemeToggle from '../../components/ThemeToggle.astro';
+import YearsText from '../../components/YearsText.astro';
 import { profile } from '../../data/profile';
 import { sections } from '../../data/sections';
 import { withBase } from '../../utils/url';
@@ -34,7 +35,7 @@ const year = new Date().getFullYear();
       <div class="ed-container"><div class="ed-hero__inner">
         <p class="eyebrow">{profile.role} · {profile.location}</p>
         <h1 id="hero-title">{profile.headline}</h1>
-        <p class="ed-hero__intro">{profile.intro}</p>
+        <p class="ed-hero__intro"><YearsText text={profile.intro} /></p>
         <div class="ed-hero__actions">
           <a class="ed-button ed-button--solid" href="#projects">See selected work <Icon name="arrow" /></a>
           <a class="ed-button ed-button--ghost" href={`mailto:${profile.contact.email}`}>Get in touch</a>
@@ -54,7 +55,7 @@ const year = new Date().getFullYear();
               {profile.facts.map((fact) => (
                 <div>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd><YearsText text={fact.value} /></dd>
                 </div>
               ))}
             </dl>

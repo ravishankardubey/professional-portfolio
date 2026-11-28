@@ -5,9 +5,11 @@ import '../styles/console.scss';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import YearsText from '../components/YearsText.astro';
 import { profile, yearsOfExperience } from '../data/profile';
 import { sections } from '../data/sections';
 import { withBase } from '../utils/url';
+import { careerStart } from '../utils/years';
 
 const pad = (index: number) => String(index + 1).padStart(2, '0');
 const sectionNumber = (id: string) => pad(sections.findIndex((section) => section.id === id));
@@ -39,7 +41,7 @@ const coreStack = profile.skills[0]?.items.slice(0, 2) ?? [];
         <div class="cn-hero__copy">
           <p class="cn-hero__prompt">&gt; hello, world. I’m</p>
           <h1 id="hero-title">{firstName} {rest.slice(0, -1).join(' ')}<br />{rest.at(-1)}</h1>
-          <p class="cn-hero__intro">{profile.intro}</p>
+          <p class="cn-hero__intro"><YearsText text={profile.intro} /></p>
           <div class="cn-hero__actions">
             <a class="cn-button cn-button--solid" href="#projects">View projects</a>
             <a class="cn-button cn-button--ghost" href={`mailto:${profile.contact.email}`}>Contact me</a>
@@ -50,7 +52,7 @@ const coreStack = profile.skills[0]?.items.slice(0, 2) ?? [];
           <pre><code><span class="k">export const</span> ravi = &#123;
   role: <span class="s">'{profile.role}'</span>,
   team: <span class="s">'VCF @ Broadcom'</span>,
-  years: <span class="n">{yearsOfExperience}</span>,
+  years: <span class="n" data-years-since={careerStart}>{yearsOfExperience}</span>,
   city: <span class="s">'Bangalore'</span>,
   stack: [{coreStack.map((skill) => <><span class="s">'{skill}'</span>, </>)}<span class="s">'Node.js'</span>],
   interests: <span class="s">'{profile.interests.join(', ').toLowerCase()}'</span>,

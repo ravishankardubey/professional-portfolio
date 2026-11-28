@@ -1,0 +1,12 @@
+---
+// Renders text containing "N+ years" with N wrapped in a span the client script
+// recalculates on load, so the static HTML never goes stale between deploys.
+import { careerStart } from '../utils/years';
+
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split(/(\d+)(?=\+ years)/);
+---
+{parts.map((part, index) => (index % 2 ? <span data-years-since={careerStart}>{part}</span> : part))}

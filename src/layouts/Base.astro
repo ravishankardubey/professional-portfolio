@@ -43,7 +43,14 @@ const themeColor = design === 'console' ? { light: '#f7f7f4', dark: '#0f1115' } 
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
+      import { yearsSince } from '../utils/years';
+
       const root = document.documentElement;
+
+      // Keep "N+ years" current between deploys (the HTML holds the build-time value).
+      document.querySelectorAll<HTMLElement>('[data-years-since]').forEach((el) => {
+        el.textContent = String(yearsSince(el.dataset.yearsSince!));
+      });
 
       const syncToggles = () => {
         const dark = root.dataset.theme === 'dark';

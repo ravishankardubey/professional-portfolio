@@ -3,6 +3,8 @@
  * both designs (Console at `/` and Editorial at `/editorial`) read from it.
  */
 
+import { careerStart, yearsSince } from '../utils/years';
+
 export interface Role {
   title: string;
   period: string;
@@ -41,12 +43,8 @@ export interface PageSeo {
   image: string;
 }
 
-/** First month of full-time work, used to compute "N+ years". */
-const careerStart = new Date('2017-11-01');
-
-export const yearsOfExperience = Math.floor(
-  (Date.now() - careerStart.getTime()) / (365.25 * 24 * 60 * 60 * 1000),
-);
+/** Computed at build time; YearsText and Base.astro refresh it in the browser so it never goes stale. */
+export const yearsOfExperience = yearsSince(careerStart);
 
 export const profile = {
   name: 'Ravi Shankar Dubey',
