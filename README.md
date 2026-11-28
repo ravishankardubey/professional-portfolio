@@ -8,12 +8,12 @@ The same content is shown in two designs:
 
 | Design | Live URL | Default theme |
 | --- | --- | --- |
-| **Editorial**: serif display type, warm paper, terracotta accent | [ravishankardubey.github.io/professional-portfolio/](https://ravishankardubey.github.io/professional-portfolio/) | Follows the OS setting |
-| **Console**: grotesk + mono type, code-card hero, amber accent | [ravishankardubey.github.io/professional-portfolio/console/](https://ravishankardubey.github.io/professional-portfolio/console/) | Dark |
+| **Console** (default): grotesk + mono type, code-card hero, amber accent | [ravishankardubey.github.io/professional-portfolio/](https://ravishankardubey.github.io/professional-portfolio/) | Dark |
+| **Editorial**: serif display type, warm paper, terracotta accent | [ravishankardubey.github.io/professional-portfolio/editorial/](https://ravishankardubey.github.io/professional-portfolio/editorial/) | Follows the OS setting |
 
-Once the custom domain is set up (see [Deploying](#deploying-github-pages)), the same pages will be served from `https://ravishankardubey.in/` and `https://ravishankardubey.in/console/`.
+Once the custom domain is set up (see [Deploying](#deploying-github-pages)), the same pages will be served from `https://ravishankardubey.in/` and `https://ravishankardubey.in/editorial/`.
 
-Both have a light/dark toggle (saved per browser), a mobile menu, and links to each other in the footer.
+Both have a light/dark toggle (saved per browser), a mobile menu, and links to each other in the footer. The old `/console/` URL redirects to the homepage.
 
 ## Editing content
 
@@ -55,8 +55,8 @@ src/
   data/sections.ts       ← section ids + nav labels
   layouts/Base.astro     ← <html>, theme bootstrap, toggle/menu script
   components/            ← Seo, Icon, ThemeToggle
-  pages/index.astro      ← Editorial design
-  pages/console/         ← Console design
+  pages/index.astro      ← Console design (homepage)
+  pages/editorial/       ← Editorial design
   pages/404.astro, robots.txt.ts
   styles/                ← base.scss, editorial.scss, console.scss, _mixins.scss
 public/                  ← favicon, OG images

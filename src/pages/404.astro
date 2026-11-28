@@ -1,28 +1,29 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/instrument-sans';
-import '../styles/editorial.scss';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/console.scss';
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { profile } from '../data/profile';
 import { withBase } from '../utils/url';
 ---
-<Base seo={profile.seo.notFound} design="editorial" noindex>
-  <header class="ed-header">
-    <div class="ed-container">
-      <a class="ed-brand" href={withBase('/')}>{profile.name}</a>
-      <ThemeToggle class="ed-icon-button" />
+<Base seo={profile.seo.notFound} design="console" defaultTheme="dark" noindex>
+  <header class="cn-header">
+    <div class="cn-container">
+      <a class="cn-brand" href={withBase('/')}><span>~/</span>{profile.handle}</a>
+      <ThemeToggle class="cn-icon-button" />
     </div>
   </header>
-  <main id="main" class="ed-hero">
-    <div class="ed-container"><div class="ed-hero__inner">
-      <p class="eyebrow">Error 404</p>
-      <h1>This page wandered off.</h1>
-      <p class="ed-hero__intro">The link may be broken or the page may have moved.</p>
-      <div class="ed-hero__actions">
-        <a class="ed-button ed-button--solid" href={withBase('/')}>Back to the portfolio <Icon name="arrow" /></a>
+  <main id="main" class="cn-hero">
+    <div class="cn-container">
+      <div class="cn-hero__copy">
+        <p class="cn-hero__prompt">&gt; error 404: no such file or directory</p>
+        <h1>This page wandered off.</h1>
+        <p class="cn-hero__intro">The link may be broken or the page may have moved.</p>
+        <div class="cn-hero__actions">
+          <a class="cn-button cn-button--solid" href={withBase('/')}>cd ~ — back to the portfolio</a>
+        </div>
       </div>
-    </div></div>
+    </div>
   </main>
 </Base>
