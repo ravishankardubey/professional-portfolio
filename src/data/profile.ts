@@ -76,7 +76,7 @@ export const profile = {
     email: 'ravishankar.rsd@gmail.com',
     linkedin: 'https://www.linkedin.com/in/rsdubey',
     github: 'https://github.com/ravishankardubey',
-    pitch: 'Have a product that needs a thoughtful, well-engineered front end? I’d love to hear about it.',
+    pitch: 'I’m open to new full-time roles — front end, back end or full stack — and always happy to talk through an interesting engineering problem. Let’s talk.',
   },
 
   experience: [
