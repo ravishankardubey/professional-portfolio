@@ -1,6 +1,6 @@
 /**
  * All site content lives here. Edit this file to update the portfolio —
- * both designs (Editorial at `/` and Console at `/console`) read from it.
+ * both designs (Console at `/` and Editorial at `/editorial`) read from it.
  */
 
 export interface Role {
@@ -210,17 +210,17 @@ export const profile = {
     home: {
       title: 'Ravi Shankar Dubey — Software Engineer',
       description: `Software engineer in Bangalore with ${yearsOfExperience}+ years building web/SaaS apps and microservices with Angular, TypeScript and Node.js. Currently at VMware by Broadcom.`,
-      image: '/og/editorial.png',
-    },
-    console: {
-      title: 'Ravi Shankar Dubey — Console edition',
-      description: `The developer’s cut of Ravi Shankar Dubey’s portfolio: ${yearsOfExperience}+ years of Angular, TypeScript and Node.js across VMware, a startup and enterprise SaaS.`,
       image: '/og/console.png',
+    },
+    editorial: {
+      title: 'Ravi Shankar Dubey — Editorial edition',
+      description: `A print-inspired cut of Ravi Shankar Dubey’s portfolio: ${yearsOfExperience}+ years of Angular, TypeScript and Node.js across VMware, a startup and enterprise SaaS.`,
+      image: '/og/editorial.png',
     },
     notFound: {
       title: 'Page not found — Ravi Shankar Dubey',
       description: 'This page doesn’t exist. Head back to the portfolio of Ravi Shankar Dubey.',
-      image: '/og/editorial.png',
+      image: '/og/console.png',
     },
   } satisfies Record<string, PageSeo>,
 };
