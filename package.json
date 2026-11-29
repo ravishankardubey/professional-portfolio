@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "og": "node scripts/generate-og.mjs",
-    "deploy:firebase": "SITE_URL=${SITE_URL:-https://professional-portfolio-37578.web.app} BASE_PATH=/ npm run build && firebase deploy --only hosting"
+    "deploy:firebase": "SITE_URL=${SITE_URL:-https://ravishankardubey.in} BASE_PATH=/ npm run build && firebase deploy --only hosting"
   },
   "engines": {
     "node": ">=22.12.0"
