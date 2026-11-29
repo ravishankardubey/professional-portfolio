@@ -14,7 +14,7 @@ const featured = profile.projects.filter((project) => project.featured);
 const more = profile.projects.filter((project) => !project.featured);
 const year = new Date().getFullYear();
 ---
-<Base seo={profile.seo.editorial} design="editorial">
+<Base seo={profile.seo.editorial} design="editorial" canonicalPath="/">
   <header class="ed-header">
     <div class="ed-container">
       <a class="ed-brand" href={withBase('/editorial/')}>{profile.name}</a>

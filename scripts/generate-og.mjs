@@ -1,8 +1,8 @@
-// Renders the Open Graph images (1200×630) and the Apple touch icon into public/.
+// Renders the Open Graph images (1200×630), Apple touch icon and PNG/ICO favicons into public/.
 // Run with `npm run og` after changing the name, role or headline in src/data/profile.ts.
 // Uses playwright-core; set CHROMIUM_PATH if Chromium isn't found automatically.
 import { chromium } from 'playwright-core';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const name = 'Ravi Shankar Dubey';
 const role = 'Software Engineer · Angular · TypeScript · Node.js';
@@ -44,5 +44,31 @@ for (const [html, path, width, height] of [
   await page.screenshot({ path, type: 'png' });
   console.log(`wrote ${path}`);
 }
+
+// Favicons are rendered from favicon.svg; search engines want multiples of 48px.
+const svg = await readFile('public/favicon.svg', 'utf8');
+const renderFavicon = async (size) => {
+  // Chrome garbles transparent screenshots of very small viewports, so clip a larger one.
+  await page.setViewportSize({ width: 800, height: 600 });
+  await page.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
+  return page.screenshot({ type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: size, height: size } });
+};
+
+await writeFile('public/favicon-96x96.png', await renderFavicon(96));
+console.log('wrote public/favicon-96x96.png');
+
+// An .ico can hold a PNG as is: a 6-byte header and a 16-byte directory entry, then the PNG.
+const png = await renderFavicon(48);
+const header = Buffer.alloc(22);
+header.writeUInt16LE(1, 2); // type: icon
+header.writeUInt16LE(1, 4); // image count
+header.writeUInt8(48, 6); // width
+header.writeUInt8(48, 7); // height
+header.writeUInt16LE(1, 10); // colour planes
+header.writeUInt16LE(32, 12); // bits per pixel
+header.writeUInt32LE(png.length, 14);
+header.writeUInt32LE(header.length, 18); // image offset
+await writeFile('public/favicon.ico', Buffer.concat([header, png]));
+console.log('wrote public/favicon.ico');
 
 await browser.close();

@@ -1,19 +1,17 @@
 # Ravi Shankar Dubey — portfolio
 
-A fully static personal portfolio built with [Astro](https://astro.build), TypeScript and SCSS, and deployed to GitHub Pages.
+A fully static personal portfolio built with [Astro](https://astro.build), TypeScript and SCSS, and deployed to Firebase Hosting.
 
-**Live site:** https://ravishankardubey.github.io/professional-portfolio/
+**Live site:** https://ravishankardubey.in/
 
 The same content is shown in two designs:
 
 | Design | Live URL | Default theme |
 | --- | --- | --- |
-| **Console** (default): grotesk + mono type, code-card hero, amber accent | [ravishankardubey.github.io/professional-portfolio/](https://ravishankardubey.github.io/professional-portfolio/) | Dark |
-| **Editorial**: serif display type, warm paper, terracotta accent | [ravishankardubey.github.io/professional-portfolio/editorial/](https://ravishankardubey.github.io/professional-portfolio/editorial/) | Follows the OS setting |
+| **Console** (default): grotesk + mono type, code-card hero, amber accent | [ravishankardubey.in/](https://ravishankardubey.in/) | Dark |
+| **Editorial**: serif display type, warm paper, terracotta accent | [ravishankardubey.in/editorial/](https://ravishankardubey.in/editorial/) | Follows the OS setting |
 
-Once the custom domain is set up (see [Deploying](#deploying-github-pages)), the same pages will be served from `https://ravishankardubey.in/` and `https://ravishankardubey.in/editorial/`.
-
-Both have a light/dark toggle (saved per browser), a mobile menu, and links to each other in the footer. The old `/console/` URL redirects to the homepage.
+Both have a light/dark toggle (saved per browser), a mobile menu, and links to each other in the footer. The old `/console/` URL redirects to the homepage. Editorial names the homepage as its canonical page and isn’t in the sitemap, because it repeats the same content.
 
 ## Editing content
 
@@ -23,10 +21,10 @@ Both have a light/dark toggle (saved per browser), a mobile menu, and links to e
 - Projects marked `featured: true` get the large cards in the Editorial design.
 - Section order and nav labels are in [`src/data/sections.ts`](src/data/sections.ts).
 
-If you change your name, role or headline, regenerate the social-preview images:
+If you change your name, role or headline, regenerate the social-preview images and icons:
 
 ```sh
-npm run og   # writes public/og/*.png and public/apple-touch-icon.png (needs Chromium; set CHROMIUM_PATH if it isn't found)
+npm run og   # writes public/og/*.png, the Apple touch icon and the PNG/ICO favicons (needs Chromium; set CHROMIUM_PATH if it isn't found)
 ```
 
 ## Development
@@ -43,7 +41,7 @@ npm run preview   # serve dist/ locally
 ## What's included
 
 - **Static output**: every route is prerendered HTML. The only JavaScript is a tiny inline theme script plus about 1 KB for the toggle and menu.
-- **SEO**: a per-page `<title>`, meta description, canonical URL, Open Graph and Twitter card tags, JSON-LD `Person` data, `sitemap-index.xml` and `robots.txt`.
+- **SEO**: a per-page `<title>`, meta description, canonical URL, Open Graph and Twitter card tags, JSON-LD `WebSite`, `ProfilePage` and `Person` data (homepage only), `sitemap-index.xml` and `robots.txt`.
 - **Accessibility**: a skip link, landmarks, one `h1` per page, visible focus rings, 44px touch targets, `aria-pressed`/`aria-expanded` on the toggles, reduced-motion support, and colour contrast that meets WCAG AA in both themes. axe-core reports zero violations on every page, in both themes, at 1440px and 390px.
 - **Performance**: self-hosted variable fonts (`@fontsource-variable`) and inlined CSS. Lighthouse (mobile and desktop) scores 99–100 in Performance, Accessibility, Best Practices and SEO on both designs.
 
@@ -60,24 +58,22 @@ src/
   pages/404.astro, robots.txt.ts
   styles/                ← base.scss, editorial.scss, console.scss, _mixins.scss
 public/                  ← favicon, OG images
-scripts/generate-og.mjs  ← renders the OG images
+scripts/generate-og.mjs  ← renders the OG images and icons
+github-pages-redirect/   ← redirects published at the old GitHub Pages address
 design/                  ← design mockups (reference only, never deployed)
 ```
 
-## Deploying (GitHub Pages)
+## Deploying (Firebase Hosting)
 
-`.github/workflows/deploy.yml` builds the site on every pull request (as a check) and deploys it to GitHub Pages on every push to `main`. It asks Pages for its public URL and builds to match, so links, canonical URLs, the sitemap and `robots.txt` stay correct whether the site is served from the custom domain or from `https://ravishankardubey.github.io/professional-portfolio/`.
+```sh
+nvm use
+npm run deploy:firebase
+```
 
-### One-time setup
+This builds for `https://ravishankardubey.in` and deploys to the `professional-portfolio-37578` Firebase project. It needs the [Firebase CLI](https://firebase.google.com/docs/cli), signed in with `firebase login`. Pushing to `main` does **not** update the live site.
 
-1. **Turn on Pages:** go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. **Run the first deploy:** go to **Actions → Build and deploy to GitHub Pages → Run workflow** (or push to `main`). The site goes live at `https://ravishankardubey.github.io/professional-portfolio/`.
-3. **Point `ravishankardubey.in` at it (optional).**
-   1. At your domain registrar, replace the existing records for the apex domain `ravishankardubey.in` with these four `A` records (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Optionally add `AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`.
-   2. Add a `CNAME` record for `www` pointing to `ravishankardubey.github.io`.
-   3. In **Settings → Pages → Custom domain**, enter `ravishankardubey.in` and save. Once the DNS check passes, tick **Enforce HTTPS**.
-   4. Re-run the workflow so the build picks up the domain.
+`npm run build` also works on any other static host. Set `SITE_URL` and `BASE_PATH` if the site isn't served from the root of `ravishankardubey.in`.
 
-   It's worth verifying the domain first under **GitHub → Settings (your account) → Pages → Verified domains**, which stops anyone else from claiming it on GitHub.
+### GitHub Pages
 
-`npm run build` also works locally or on any other static host (Netlify, Vercel, Cloudflare Pages). Set `SITE_URL` and `BASE_PATH` if the site isn't served from the root of `ravishankardubey.in`.
+`.github/workflows/deploy.yml` checks the build on every pull request and push to `main`. On `main`, it also publishes [`github-pages-redirect/`](github-pages-redirect/), which sends visitors from the old GitHub Pages address to the live site. Keep Pages turned on so old links keep redirecting.

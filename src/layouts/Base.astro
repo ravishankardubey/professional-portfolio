@@ -10,9 +10,11 @@ interface Props {
   /** Theme used when the visitor has no saved preference. Omit to follow the OS setting. */
   defaultTheme?: 'light' | 'dark';
   noindex?: boolean;
+  /** Path of the preferred version, when this page is an alternate of another one. */
+  canonicalPath?: string;
 }
 
-const { seo, design, defaultTheme, noindex } = Astro.props;
+const { seo, design, defaultTheme, noindex, canonicalPath } = Astro.props;
 const themeColor = design === 'console' ? { light: '#f7f7f4', dark: '#0f1115' } : { light: '#f6f3ee', dark: '#1a1816' };
 ---
 <!doctype html>
@@ -31,11 +33,13 @@ const themeColor = design === 'console' ? { light: '#f7f7f4', dark: '#0f1115' } 
         root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : root.dataset.defaultTheme || system;
       })();
     </script>
-    <Seo seo={seo} noindex={noindex} />
+    <Seo seo={seo} noindex={noindex} canonicalPath={canonicalPath} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.light} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.dark} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={withBase('/favicon-96x96.png')} type="image/png" sizes="96x96" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
   </head>

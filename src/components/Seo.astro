@@ -6,25 +6,45 @@ import { withBase } from '../utils/url';
 interface Props {
   seo: PageSeo;
   noindex?: boolean;
+  /** Path of the preferred version, when this page is an alternate of another one. */
+  canonicalPath?: string;
 }
 
-const { seo, noindex = false } = Astro.props;
+const { seo, noindex = false, canonicalPath } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(Astro.url.pathname, site).href;
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const canonical = canonicalPath ? new URL(withBase(canonicalPath), site).href : pageUrl;
+const homeUrl = new URL(withBase('/'), site).href;
 const image = new URL(withBase(seo.image), site).href;
 
-const personLd = {
-  '@context': 'https://schema.org',
+const person = {
   '@type': 'Person',
+  '@id': `${homeUrl}#person`,
   name: profile.name,
   jobTitle: profile.role,
-  email: `mailto:${profile.contact.email}`,
-  url: new URL(withBase('/'), site).href,
+  url: homeUrl,
   address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
   worksFor: { '@type': 'Organization', name: 'VMware by Broadcom' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'GLA University' },
   knowsAbout: profile.skills.flatMap((group) => group.items).slice(0, 12),
   sameAs: [profile.contact.linkedin, profile.contact.github],
+};
+
+// Only the preferred, indexable page (the homepage) describes the site and its owner.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${homeUrl}#website`, name: profile.name, url: homeUrl, inLanguage: 'en' },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${homeUrl}#profilepage`,
+      url: homeUrl,
+      name: seo.title,
+      isPartOf: { '@id': `${homeUrl}#website` },
+      mainEntity: { '@id': `${homeUrl}#person` },
+    },
+    person,
+  ],
 };
 ---
 <title>{seo.title}</title>
@@ -36,7 +56,7 @@ const personLd = {
 <meta property="og:type" content="profile" />
 <meta property="og:site_name" content={profile.name} />
 <meta property="og:locale" content="en_IN" />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={pageUrl} />
 <meta property="og:title" content={seo.title} />
 <meta property="og:description" content={seo.description} />
 <meta property="og:image" content={image} />
@@ -51,4 +71,4 @@ const personLd = {
 <meta name="twitter:description" content={seo.description} />
 <meta name="twitter:image" content={image} />
 
-{!noindex && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+{!noindex && !canonicalPath && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
