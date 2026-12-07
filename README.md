@@ -17,7 +17,7 @@ Both have a light/dark toggle (saved per browser), a mobile menu, and links to e
 
 **All content lives in [`src/data/profile.ts`](src/data/profile.ts).** That covers the bio, experience, projects, skills, education, contact details and each page's SEO title, description and social image. It's typed, so `npm run build` catches a missing or misspelled field.
 
-- "N+ years" is calculated from the career start date (11 Nov 2017) in [`src/utils/years.ts`](src/utils/years.ts). It's computed at build time and recalculated in the browser on every visit, so it stays current without a redeploy.
+- "N years" is calculated from the career start date (11 Nov 2017) in [`src/utils/years.ts`](src/utils/years.ts). It's computed at build time and recalculated in the browser on every visit, so it stays current without a redeploy.
 - Projects marked `featured: true` get the large cards in the Editorial design.
 - Section order and nav labels are in [`src/data/sections.ts`](src/data/sections.ts).
 

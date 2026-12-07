@@ -15,7 +15,7 @@ const pad = (index: number) => String(index + 1).padStart(2, '0');
 const sectionNumber = (id: string) => pad(sections.findIndex((section) => section.id === id));
 const year = new Date().getFullYear();
 const [firstName, ...rest] = profile.name.split(' ');
-const coreStack = profile.skills[0]?.items.slice(0, 2) ?? [];
+const coreStack = ['TypeScript', 'Angular', 'Node.js'];
 ---
 <Base seo={profile.seo.home} design="console" defaultTheme="dark">
   <header class="cn-header">
@@ -51,10 +51,10 @@ const coreStack = profile.skills[0]?.items.slice(0, 2) ?? [];
           <div class="cn-code__bar" aria-hidden="true"><i></i><i></i><i></i><span>profile.ts</span></div>
           <pre><code><span class="k">export const</span> ravi = &#123;
   role: <span class="s">'{profile.role}'</span>,
-  team: <span class="s">'VCF @ Broadcom'</span>,
+  team: <span class="s">'{profile.team}'</span>,
   years: <span class="n" data-years-since={careerStart}>{yearsOfExperience}</span>,
-  city: <span class="s">'Bangalore'</span>,
-  stack: [{coreStack.map((skill) => <><span class="s">'{skill}'</span>, </>)}<span class="s">'Node.js'</span>],
+  city: <span class="s">'{profile.city}'</span>,
+  stack: [{coreStack.map((skill, index) => <>{index > 0 && ', '}<span class="s">'{skill}'</span></>)}],
   interests: <span class="s">'{profile.interests.join(', ').toLowerCase()}'</span>,
 &#125;;</code></pre>
         </figure>
@@ -97,8 +97,10 @@ const coreStack = profile.skills[0]?.items.slice(0, 2) ?? [];
               <span class="cn-job__period">{job.period}</span>
               <h3>{job.company}</h3>
               <span class="cn-job__role">{job.roles[0]?.title}</span>
-              {job.roles.length > 1 && (
+              {job.roles.length > 1 ? (
                 <span class="cn-job__history">prev: {job.roles.slice(1).map((role) => role.title).join(', ')}</span>
+              ) : (
+                job.roles[0]?.note && <span class="cn-job__history">{job.roles[0].note}</span>
               )}
               <ul>
                 {job.highlights.map((highlight) => <li>{highlight}</li>)}

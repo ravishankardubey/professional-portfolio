@@ -23,10 +23,10 @@ const person = {
   name: profile.name,
   jobTitle: profile.role,
   url: homeUrl,
-  address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   worksFor: { '@type': 'Organization', name: 'VMware by Broadcom' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'GLA University' },
-  knowsAbout: profile.skills.flatMap((group) => group.items).slice(0, 12),
+  knowsAbout: profile.knowsAbout,
   sameAs: [profile.contact.linkedin, profile.contact.github],
 };
 

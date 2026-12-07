@@ -5,14 +5,14 @@ import { chromium } from 'playwright-core';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const name = 'Ravi Shankar Dubey';
-const role = 'Software Engineer · Angular · TypeScript · Node.js';
+const role = 'Senior Full-Stack Engineer · Angular · TypeScript · Node.js';
 const site = 'ravishankardubey.in';
 
 const editorial = `
 <body style="margin:0;width:1200px;height:630px;background:#f6f3ee;color:#1b1a17;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:space-between;padding:80px;box-sizing:border-box">
   <div style="font:600 22px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a4321">${role}</div>
   <div style="font-size:92px;line-height:1.02;letter-spacing:-.02em">${name}</div>
-  <div style="display:flex;justify-content:space-between;font:400 26px system-ui,sans-serif;color:#56524a;border-top:2px solid #e2dcd2;padding-top:28px"><span>VMware by Broadcom · Bangalore</span><span>${site}/editorial</span></div>
+  <div style="display:flex;justify-content:space-between;font:400 26px system-ui,sans-serif;color:#56524a;border-top:2px solid #e2dcd2;padding-top:28px"><span>Bengaluru, India · Open to relocation</span><span>${site}/editorial</span></div>
 </body>`;
 
 const consoleCard = `
@@ -22,7 +22,7 @@ const consoleCard = `
     <div style="font-size:28px;color:#f5a524;margin-bottom:20px">&gt; hello, world. I'm</div>
     <div style="font:700 96px/1 system-ui,sans-serif;letter-spacing:-.03em">${name}</div>
   </div>
-  <div style="display:flex;justify-content:space-between;font-size:24px;color:#9aa3b2;border-top:1px solid #2e3441;padding-top:28px"><span>Software Engineer · Bangalore</span><span>${site}</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:24px;color:#9aa3b2;border-top:1px solid #2e3441;padding-top:28px"><span>Senior Full-Stack Engineer · Bengaluru</span><span>${site}</span></div>
 </body>`;
 
 const icon = `

@@ -51,21 +51,24 @@ export const profile = {
   shortName: 'Ravi',
   initials: 'RSD',
   handle: 'rsdubey',
-  role: 'Software Engineer',
-  location: 'Bangalore, India',
+  role: 'Senior Full-Stack Engineer',
+  location: 'Bengaluru, India',
   headline: 'I build calm, well-architected interfaces for complex cloud products.',
-  intro: `${yearsOfExperience}+ years shipping web and SaaS applications and microservices with Angular, TypeScript and Node.js — currently on the VMware Cloud Foundation team at Broadcom.`,
-  currently: 'R&D Engineer Software 3 · VCF @ VMware by Broadcom',
+  intro: `Senior Full-Stack Engineer with ${yearsOfExperience} years of experience building browser-based enterprise software, from on-prem infrastructure management UIs (vCenter, VMware Cloud Foundation) to cloud SaaS (VMware Cloud), in TypeScript, Angular and Node.js. Most recently at VMware by Broadcom, owning product UI, test infrastructure and developer tooling. Open to relocation.`,
+  /** Shown in the Console profile card. */
+  team: 'VMware by Broadcom (until Dec 2026)',
+  city: 'Bengaluru',
 
   about: [
-    'I’m a front-end-leaning full-stack engineer who enjoys turning sprawling enterprise workflows into interfaces that feel simple. At VMware by Broadcom I own and build the UIs that size, deploy and operate VMware Cloud Foundation, lead projects, and look after our CI/CD and end-to-end test pipelines.',
-    'Before that I co-founded Perceived, where I built the architecture, authentication, data services and infrastructure behind Perceiv.io and METAcademy — and grew METAcademy from 1K to 10K users across web and Android.',
-    'Outside work I read, travel, and tinker with immersive tech. I’m drawn to entrepreneurship — I was a founding member of the Entrepreneurship Cell at GLA University.',
+    'I’m a full-stack engineer who leans front-end and likes turning complex enterprise workflows into simple, fast interfaces, and building the tooling that keeps teams shipping.',
+    'At VMware by Broadcom I built UIs across VMware Cloud Foundation, vCenter and VMware Cloud: I cut the Sizer app’s load time from 8s to 2s, redesigned the configuration drift experience in VCF Operations, delivered dual-stack IPv4/IPv6 in SDDC Manager, and led our move to Playwright and a central CI test platform. I also built developer tools that cut weekly security fixes from a full day to under an hour.',
+    'Before that I was Head of Engineering at Perceived, an immersive-tech startup, where I designed the architecture, APIs and AWS infrastructure behind Perceiv.io and METAcademy, and grew METAcademy from 1K to 10K users across web and Android.',
   ],
 
   facts: [
-    { label: 'Based in', value: 'Bangalore, India' },
-    { label: 'Experience', value: `${yearsOfExperience}+ years (since 2017)` },
+    { label: 'Based in', value: 'Bengaluru, India' },
+    { label: 'Experience', value: `${yearsOfExperience} years (since 2017)` },
+    { label: 'Relocation', value: 'Open to relocation' },
     { label: 'Education', value: 'B.Tech CSE, GLA University' },
     { label: 'Languages', value: 'English, Hindi' },
   ],
@@ -76,39 +79,46 @@ export const profile = {
     email: 'ravishankar.rsd@gmail.com',
     linkedin: 'https://www.linkedin.com/in/rsdubey',
     github: 'https://github.com/ravishankardubey',
-    pitch: 'I’m open to new full-time roles — front end, back end or full stack — and always happy to talk through an interesting engineering problem. Let’s talk.',
+    pitch: 'I’m open to senior full-stack, front-end and back-end roles, in India or abroad (open to relocation). Let’s talk.',
   },
 
   experience: [
     {
       company: 'VMware by Broadcom',
       location: 'Bengaluru',
-      period: 'Sep 2022 — Present',
+      period: 'Sep 2022 — Dec 2026',
       roles: [
-        { title: 'R&D Engineer Software 3', period: 'Nov 2023 — Present', note: 'VCF team; title changed after the Broadcom acquisition' },
-        { title: 'Member of Technical Staff III', period: 'Jun 2023 — Nov 2023' },
-        { title: 'Member of Technical Staff II', period: 'Sep 2022 — Jun 2023', note: 'Professional Services, Cloud Automation Developer' },
+        {
+          title: 'R&D Engineer Software 3',
+          period: 'Sep 2022 — Dec 2026',
+          note: 'Joined as Member of Technical Staff II; promoted to MTS III (2023). Title changed to R&D Engineer Software 3 when Broadcom aligned titles after the acquisition.',
+        },
       ],
-      summary: 'Building the UIs behind VMware Cloud Foundation in a team of ~10 engineers; leading projects and managing CI/CD pipelines.',
+      summary: 'Built product UIs, test infrastructure and developer tooling across VMware Cloud Foundation, vCenter and VMware Cloud.',
       highlights: [
-        'Owned the Sizer UI for VMC on AWS and led its refactor to a loosely coupled architecture.',
-        'Redesigned an SDDC Manager UI workflow into a pluggable module.',
-        'Contributed to VCF Ops Console, vCenter UI and VMCA.',
-        'Maintain the UI end-to-end test pipeline.',
+        'VMware Cloud Sizer: owned the UI of VMware’s public tool for sizing cloud deployments (AWS, Azure, Google Cloud, Equinix). Split the single-module Angular app into modules and removed cyclic service dependencies while keeping RxJS, cutting load time from 8s to 2s.',
+        'Configuration drift (VCF Operations): loaned for 6 months to the team behind VMware’s infrastructure monitoring and compliance product. Redesigned the configuration drift workflow and built an analytics dashboard of aligned vs drifted configurations at datacenter, inventory-group and host level.',
+        'Dual-stack networking (SDDC Manager): delivered IPv4/IPv6 dual-stack support, giving existing (brownfield) customers a simple path to enable dual stack on running workloads.',
+        'Framework modernization: led the upgrade of two vCenter Angular apps to Angular 21, Clarity 18 and Node 24 under a company-wide mandate to run on the latest supported versions.',
+        'E2E automation: sole author of the Playwright suite for the vCenter appliance UI; cut the pipeline run from ~2 hours on Cypress to ~1h 12m (-40%) for the same tests.',
+        'CI test infrastructure: designed and led the move of our team’s Jenkins E2E pipelines to a central CI test platform, replacing hours-long, manually triaged runs with automated retry and triage.',
+        'Developer tooling: built a TypeScript CLI that catches CVEs and dependency drift before merge (instead of a 1+ day build-scan-report cycle), and a pipeline that cut weekly Node.js security fixes from a full day to under an hour.',
+        'Leadership: design lead for the CI migration and compliance CLI; design reviewer for several vCenter and VCF features; mentored 2 engineers; demoed every feature to stakeholders.',
       ],
-      stack: ['Angular', 'TypeScript', 'Nx', 'CI/CD'],
+      stack: ['Angular', 'TypeScript', 'RxJS', 'Clarity', 'Node.js', 'Playwright', 'Jenkins'],
     },
     {
       company: 'Perceived',
       period: 'Jun 2021 — Sep 2022',
-      roles: [{ title: 'Co-Founder & Head of Engineering', period: 'Jun 2021 — Sep 2022', note: 'Working on the MVP since Dec 2019' }],
-      summary: 'Built the engineering foundation of an immersive-learning startup from scratch.',
+      roles: [{ title: 'Head of Engineering', period: 'Jun 2021 — Sep 2022', note: 'Working on the MVP since Dec 2019' }],
+      summary: 'Built the engineering foundation of an immersive-tech startup from scratch.',
       highlights: [
-        'Designed the architecture, authentication, data services, storage and infrastructure.',
-        'Built Perceiv.io and the METAcademy web and Android apps from scratch; grew METAcademy from 1K to 10K users.',
-        'Led POCs in simulation, 3D graphing, VR journeys, virtual land and media skins.',
+        'Led end-to-end development of Perceiv.io, a 3D/AR/VR content creation platform with an Angular front end.',
+        'Designed the architecture and built the Node.js/Express REST APIs, auth, MongoDB data services, storage and AWS infrastructure.',
+        'Built METAcademy (web + Android), growing users from 1K to 10K.',
+        'Led a team of two 3D developers, two interns and a full-time engineer; managed clients and led POCs in VR, simulations and 3D graphing.',
       ],
-      stack: ['Angular', 'Node.js', 'MongoDB', 'AWS', 'Three.js'],
+      stack: ['Angular', 'Node.js', 'Express', 'MongoDB', 'AWS', 'Three.js'],
     },
     {
       company: 'Infrrd',
@@ -116,8 +126,8 @@ export const profile = {
       roles: [{ title: 'Software Engineer – UI', period: 'May 2020 — Jun 2021' }],
       summary: 'Front-end engineer across the OCR product team and the real-estate services team.',
       highlights: [
-        'Estimated and delivered features; delegated tasks within the team.',
-        'Reviewed code and interviewed candidates.',
+        'Selected by the manager as one of 4 sub-team leads in a 20-person team; led 4 engineers through requirements, estimation, task delegation, code reviews, demos and interviews.',
+        'Built Genius Drive (a Google Drive-style module) and enhanced E-Sign for the Intelligent Document Processing (OCR) and HomeGenius (real estate) products.',
       ],
       stack: ['Angular', 'TypeScript'],
     },
@@ -130,30 +140,29 @@ export const profile = {
       ],
       summary: '2.5 years in the airline (TTH) domain building an order-management SaaS application.',
       highlights: [
-        'Migrated JSP screens to Angular, including an Excel-like data grid.',
-        'Automated Angular builds for multi-product delivery; built Node.js APIs.',
-        'Wrote unit tests with Karma and Jasmine.',
-        'Outstanding Performer Award, 2018–19.',
+        'Built order-management SaaS applications for a global air-transport IT client: a JSP-to-Angular migration with an Excel-like grid, a modularized monolithic frontend, and a schema-driven UI generator that delivered multiple products in one pass.',
+        'Built Node.js APIs and Karma/Jasmine tests, mentored junior engineers; won the Outstanding Performer Award (2018–19).',
       ],
       stack: ['Angular', 'Node.js', 'Karma', 'Jasmine'],
     },
   ] satisfies Experience[],
 
+  // `featured` projects get the large cards in Editorial's "Selected work"; the rest go under "More work".
   projects: [
     {
-      title: 'Sizer UI for VMC on AWS',
+      title: 'VMware Cloud Sizer UI',
       org: 'VMware by Broadcom',
-      period: '2022 — Present',
-      summary: 'Owned the sizing tool for VMware Cloud on AWS and led its refactor from a tightly coupled codebase to a loosely coupled architecture.',
-      stack: ['Angular', 'TypeScript'],
+      period: '2023 — 2024',
+      summary: 'Owned the UI of VMware’s public cloud sizing tool. Split a single-module app into modules and removed cyclic service dependencies, cutting load time from 8s to 2s.',
+      stack: ['Angular', 'TypeScript', 'RxJS', 'Nx'],
       featured: true,
     },
     {
-      title: 'SDDC Manager pluggable workflows',
-      org: 'VMware by Broadcom',
-      period: '2023 — Present',
-      summary: 'Redesigned a multi-step SDDC Manager UI workflow into a pluggable module — making the workflow easier to extend.',
-      stack: ['Angular', 'Nx'],
+      title: 'Configuration drift dashboard',
+      org: 'VMware by Broadcom (VCF Operations)',
+      period: '2024',
+      summary: 'Redesigned the configuration drift workflow and built analytics showing aligned vs drifted configurations at datacenter, inventory-group and host level.',
+      stack: ['Angular', 'TypeScript', 'Clarity'],
       featured: true,
     },
     {
@@ -164,6 +173,20 @@ export const profile = {
       highlights: ['Web + Android apps', '1K → 10K users'],
       stack: ['Angular', 'Node.js', 'MongoDB', 'AWS'],
       featured: true,
+    },
+    {
+      title: 'Playwright E2E migration',
+      org: 'VMware by Broadcom',
+      period: '2026',
+      summary: 'Replaced a flaky Cypress suite for the vCenter appliance UI; same tests run ~40% faster (2h to 1h 12m).',
+      stack: ['Playwright', 'TypeScript', 'Jenkins', 'Docker'],
+    },
+    {
+      title: 'Shift-left dependency compliance CLI',
+      org: 'VMware by Broadcom',
+      period: '2026',
+      summary: 'Lets developers catch CVEs, deprecated packages and version drift before merge instead of waiting 1+ day for a build-scan-report cycle. Built with Claude Code; 230 tests.',
+      stack: ['TypeScript', 'Node.js', 'Vitest', 'Angular (report UI)'],
     },
     {
       title: 'Perceiv.io',
@@ -191,11 +214,16 @@ export const profile = {
   ] satisfies Project[],
 
   skills: [
-    { name: 'Front end', items: ['Angular', 'TypeScript', 'JavaScript', 'React', 'Three.js', 'HTML5', 'CSS3', 'Sass', 'Bootstrap', 'Chart.js', 'PWA'] },
-    { name: 'Back end & cloud', items: ['Node.js', 'Express', 'MongoDB', 'AWS'] },
-    { name: 'Tooling & quality', items: ['Nx', 'npm', 'Git', 'CI/CD', 'Karma', 'Jasmine', 'Postman', 'JIRA'] },
-    { name: 'Platforms', items: ['Shopify', 'WordPress'] },
+    { name: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML5', 'CSS3/Sass', 'Java (working knowledge)'] },
+    { name: 'Front end', items: ['Angular', 'RxJS', 'Clarity', 'Angular Material', 'Electron', 'Three.js', 'Ionic/Capacitor', 'React', 'Chart.js', 'PWA'] },
+    { name: 'Back end & data', items: ['Node.js', 'Express', 'REST APIs', 'GraphQL (Apollo)', 'MongoDB', 'Mongoose'] },
+    { name: 'Testing & quality', items: ['Playwright', 'Cypress', 'Jest', 'Vitest', 'Karma/Jasmine', 'Accessibility (WCAG/ARIA)', 'i18n'] },
+    { name: 'Build, CI/CD & cloud', items: ['Jenkins', 'GitHub Actions', 'GitLab CI', 'Docker', 'Kubernetes', 'Bazel', 'Nx', 'npm', 'AWS'] },
+    { name: 'AI-assisted development', items: ['Claude Code'] },
   ] satisfies SkillGroup[],
+
+  /** Topics for search engines (JSON-LD `knowsAbout`). */
+  knowsAbout: ['TypeScript', 'JavaScript', 'Angular', 'RxJS', 'Node.js', 'Express', 'MongoDB', 'Playwright', 'Jenkins', 'Docker', 'AWS', 'Web accessibility'],
 
   education: [
     { school: 'GLA University', degree: 'B.Tech, Computer Science & Engineering', period: '2013 — 2017', note: 'Founding member, Entrepreneurship Cell' },
@@ -206,13 +234,13 @@ export const profile = {
 
   seo: {
     home: {
-      title: 'Ravi Shankar Dubey — Software Engineer',
-      description: `Software engineer in Bangalore with ${yearsOfExperience}+ years building web/SaaS apps and microservices with Angular, TypeScript and Node.js. Currently at VMware by Broadcom.`,
+      title: 'Ravi Shankar Dubey — Senior Full-Stack Engineer',
+      description: `Senior Full-Stack Engineer (Angular, TypeScript, Node.js) in Bengaluru, India. ${yearsOfExperience} years building enterprise web software at VMware by Broadcom and startups. Open to relocation.`,
       image: '/og/console.png',
     },
     editorial: {
       title: 'Ravi Shankar Dubey — Editorial edition',
-      description: `A print-inspired cut of Ravi Shankar Dubey’s portfolio: ${yearsOfExperience}+ years of Angular, TypeScript and Node.js across VMware, a startup and enterprise SaaS.`,
+      description: `A print-inspired cut of Ravi Shankar Dubey’s portfolio. Senior Full-Stack Engineer (Angular, TypeScript, Node.js) in Bengaluru, India, with ${yearsOfExperience} years building enterprise web software. Open to relocation.`,
       image: '/og/editorial.png',
     },
     notFound: {
