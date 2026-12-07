@@ -61,7 +61,7 @@ export const profile = {
 
   about: [
     'I’m a full-stack engineer who leans front-end and likes turning complex enterprise workflows into simple, fast interfaces, and building the tooling that keeps teams shipping.',
-    'At VMware by Broadcom I built UIs across VMware Cloud Foundation, vCenter and VMware Cloud: I cut the Sizer app’s load time from 8s to 2s, redesigned the configuration drift experience in VCF Operations, delivered dual-stack IPv4/IPv6 in SDDC Manager, and led our move to Playwright and a central CI test platform. I also built developer tools that cut weekly security fixes from a full day to under an hour.',
+    'At VMware by Broadcom I built UIs across VMware Cloud Foundation, vCenter and VMware Cloud: I cut the Sizer app’s load time from 8s to 2s, helped redesign the configuration drift experience in VCF Operations, built the dual-stack IPv4/IPv6 UI flows in SDDC Manager, and led our move to Playwright and a central CI test platform. I also built developer tools that cut the hands-on effort of weekly security fixes from a full day to under an hour.',
     'Before that I was Head of Engineering at Perceived, an immersive-tech startup, where I designed the architecture, APIs and AWS infrastructure behind Perceiv.io and METAcademy, and grew METAcademy from 1K to 10K users across web and Android.',
   ],
 
@@ -97,13 +97,13 @@ export const profile = {
       summary: 'Built product UIs, test infrastructure and developer tooling across VMware Cloud Foundation, vCenter and VMware Cloud.',
       highlights: [
         'VMware Cloud Sizer: owned the UI of VMware’s public tool for sizing cloud deployments (AWS, Azure, Google Cloud, Equinix). Split the single-module Angular app into modules and removed cyclic service dependencies while keeping RxJS, cutting load time from 8s to 2s.',
-        'Configuration drift (VCF Operations): loaned for 6 months to the team behind VMware’s infrastructure monitoring and compliance product. Redesigned the configuration drift workflow and built an analytics dashboard of aligned vs drifted configurations at datacenter, inventory-group and host level.',
-        'Dual-stack networking (SDDC Manager): delivered IPv4/IPv6 dual-stack support, giving existing (brownfield) customers a simple path to enable dual stack on running workloads.',
-        'Framework modernization: led the upgrade of two vCenter Angular apps to Angular 21, Clarity 18 and Node 24 under a company-wide mandate to run on the latest supported versions.',
+        'Configuration drift (VCF Operations): loaned for 6 months to the team behind VMware’s infrastructure monitoring and compliance product. Helped redesign the configuration drift workflow and built the analytics framework showing aligned vs drifted configurations at datacenter, inventory-group and host level.',
+        'Dual-stack networking (SDDC Manager): built the IPv4/IPv6 dual-stack UI flows (network pools, workload domains, IPv4-to-dual-stack conversion), giving brownfield customers a simple upgrade path.',
+        'Framework modernization: led the upgrade of two vCenter Angular apps to Angular 21, Clarity 18 and Node 24 under an org-wide mandate to run on the latest supported versions.',
         'E2E automation: sole author of the Playwright suite for the vCenter appliance UI; cut the pipeline run from ~2 hours on Cypress to ~1h 12m (-40%) for the same tests.',
         'CI test infrastructure: designed and led the move of our team’s Jenkins E2E pipelines to a central CI test platform, replacing hours-long, manually triaged runs with automated retry and triage.',
-        'Developer tooling: built a TypeScript CLI that catches CVEs and dependency drift before merge (instead of a 1+ day build-scan-report cycle), and a pipeline that cut weekly Node.js security fixes from a full day to under an hour.',
-        'Leadership: design lead for the CI migration and compliance CLI; design reviewer for several vCenter and VCF features; mentored 2 engineers; demoed every feature to stakeholders.',
+        'Developer tooling: built a TypeScript CLI that catches CVEs and dependency drift before merge (without waiting for a 1+ day build-scan-report cycle), and a pipeline that cut the hands-on effort of weekly Node.js security fixes from a full day to under an hour.',
+        'Leadership: design lead for the CI migration and compliance CLI; design reviewer for several vCenter and VCF features; mentored 2 engineers; regularly demoed features to stakeholders.',
       ],
       stack: ['Angular', 'TypeScript', 'RxJS', 'Clarity', 'Node.js', 'Playwright', 'Jenkins'],
     },
@@ -127,7 +127,7 @@ export const profile = {
       summary: 'Front-end engineer across the OCR product team and the real-estate services team.',
       highlights: [
         'Selected by the manager as one of 4 sub-team leads in a 20-person team; led 4 engineers through requirements, estimation, task delegation, code reviews, demos and interviews.',
-        'Built Genius Drive (a Google Drive-style module) and enhanced E-Sign for the Intelligent Document Processing (OCR) and HomeGenius (real estate) products.',
+        'Built Genius Drive (a Google Drive-style module) and enhanced the E-Sign module; contributed to the Intelligent Document Processing (OCR) and HomeGenius (real estate) products.',
       ],
       stack: ['Angular', 'TypeScript'],
     },
@@ -158,10 +158,10 @@ export const profile = {
       featured: true,
     },
     {
-      title: 'Configuration drift dashboard',
+      title: 'Configuration drift analytics',
       org: 'VMware by Broadcom (VCF Operations)',
       period: '2024',
-      summary: 'Redesigned the configuration drift workflow and built analytics showing aligned vs drifted configurations at datacenter, inventory-group and host level.',
+      summary: 'Helped redesign the configuration drift workflow and built the analytics framework showing aligned vs drifted configurations at datacenter, inventory-group and host level.',
       stack: ['Angular', 'TypeScript', 'Clarity'],
       featured: true,
     },
@@ -185,7 +185,7 @@ export const profile = {
       title: 'Shift-left dependency compliance CLI',
       org: 'VMware by Broadcom',
       period: '2026',
-      summary: 'Lets developers catch CVEs, deprecated packages and version drift before merge instead of waiting 1+ day for a build-scan-report cycle. Built with Claude Code; 230 tests.',
+      summary: 'Lets developers catch CVEs, deprecated packages and version drift before merge, without waiting 1+ day for a build-scan-report cycle. Built with Claude Code; 230 tests.',
       stack: ['TypeScript', 'Node.js', 'Vitest', 'Angular (report UI)'],
     },
     {
@@ -216,7 +216,7 @@ export const profile = {
   skills: [
     { name: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML5', 'CSS3/Sass', 'Java (working knowledge)'] },
     { name: 'Front end', items: ['Angular', 'RxJS', 'Clarity', 'Angular Material', 'Electron', 'Three.js', 'Ionic/Capacitor', 'React', 'Chart.js', 'PWA'] },
-    { name: 'Back end & data', items: ['Node.js', 'Express', 'REST APIs', 'GraphQL (Apollo)', 'MongoDB', 'Mongoose'] },
+    { name: 'Back end & data', items: ['Node.js', 'Express', 'REST APIs', 'MongoDB', 'Mongoose'] },
     { name: 'Testing & quality', items: ['Playwright', 'Cypress', 'Jest', 'Vitest', 'Karma/Jasmine', 'Accessibility (WCAG/ARIA)', 'i18n'] },
     { name: 'Build, CI/CD & cloud', items: ['Jenkins', 'GitHub Actions', 'GitLab CI', 'Docker', 'Kubernetes', 'Bazel', 'Nx', 'npm', 'AWS'] },
     { name: 'AI-assisted development', items: ['Claude Code'] },
